@@ -1,12 +1,11 @@
 # ✨ Darksoul UI
 
 ## 📌 About
-- **Darksoul UI** is a rebranded build of the UI library that `Zen_Hub_New.lua` loads remotely (internally called *Airflow UI*).
 - Sidebar window, collapsible **Groupboxes**, a built-in **Home** page, config saving, themes, backdrops, dialogs and notifications.
 - Third-party code: only renamed here. Credit the original author when redistributing.
 - This document has two parts:
   - **Part 1 – Core API** (`Window → Tab → Groupbox → elements`)
-  - **Part 2 – Compat layer** (`MakeTab / AddToggle / AddSection …`, Wand/Redz style, from `Zen_Hub_New.lua`)
+  - **Part 2 – Compat layer** (`MakeTab / AddToggle / AddSection …`, Wand/Redz style)
 
 > Written from reading the library source. Defaults and edge cases were not run in-game.
 
@@ -27,11 +26,11 @@ local DarksoulUI = loadstring(game:HttpGet("https://YOUR_HOST/DarksoulUI.lua"))(
 ### Creating a Window
 ```lua
 local Window = DarksoulUI:Window({
-  Title = "Zen Hub",
+  Title = "Darksoul Hub",
   Subtitle = "v1.0",
   Icon = "rbxassetid://87008228366461",
   Keybind = Enum.KeyCode.LeftControl,
-  ConfigurationSaving = { FolderName = "ZenHub" },
+  ConfigurationSaving = { FolderName = "DarksoulHub" },
 })
 ```
 `DarksoulUI:CreateWindow` is an alias of `DarksoulUI:Window`.
@@ -432,9 +431,9 @@ Window:SaveConfig("default")
 
 # Part 2 – Compat layer (Wand/Redz-style)
 
-`DarksoulUI_Compat.lua` (taken from `Zen_Hub_New.lua`) adds `Window:MakeTab`. It lets scripts written for **Wand UI / Redz V5** run on DarksoulUI with few changes.
+`DarksoulUI_Compat.lua`  adds `Window:MakeTab`. It lets scripts written for **Wand UI / Redz V5** run on DarksoulUI with few changes.
 ```lua
-local Window = DarksoulUI:Window({ Title = "Zen Hub Next Gen" })
+local Window = DarksoulUI:Window({ Title = "Darksoul Hub" })
 loadstring(game:HttpGet("https://YOUR_HOST/DarksoulUI_Compat.lua"))()(Window)
 ```
 
